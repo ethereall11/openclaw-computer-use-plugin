@@ -22,13 +22,15 @@
   "main": "./index.ts",
   "files": [
     "index.ts",
-    "src/",
+    "examples/reference-executor.mjs",
+    "src/computer-use-tool.ts",
     "docs/",
     "openclaw.plugin.json",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
+    "executor": "node ./examples/reference-executor.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "pnpm test"

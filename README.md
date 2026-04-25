@@ -10,8 +10,9 @@ proposal. It keeps the same responsibility split:
 - An external executor owns screenshots, input execution, confirmation,
   isolation, retries, and replay.
 
-This repository does not ship a full desktop executor yet. It defines the
-plugin boundary and executor HTTP contract that a local executor can implement.
+This repository now ships a minimal reference executor for local development.
+It is still not a full desktop runtime. It gives you a runnable HTTP stub for
+the task lifecycle and keeps the real host-control problem outside the plugin.
 
 ## Status
 
@@ -26,9 +27,15 @@ Implemented:
 - manifest schema requiring `executorBaseUrl`
 - focused tests for request construction and safety defaults
 
+Implemented for local development:
+
+- runnable reference executor at `examples/reference-executor.mjs`
+- auth-gated `start` / `status` / `confirm` / `cancel` lifecycle
+- executor smoke tests covering the full task flow
+
 Not implemented:
 
-- bundled desktop runner
+- real desktop runner
 - real screenshot capture
 - real mouse or keyboard execution
 - end-to-end GPT-5.4 Responses API loop
@@ -87,7 +94,8 @@ openclaw plugins enable computer-use
 The smallest working flow is:
 
 1. Configure the plugin with a fixed `executorBaseUrl`.
-2. Run any HTTP service that implements the four task endpoints below.
+2. Start the reference executor or run your own service that implements the
+   four task endpoints below.
 3. Call the `computer-use` tool with `action: "start"`.
 4. Poll with `status`, then use `confirm` or `cancel` when needed.
 
@@ -103,6 +111,13 @@ Example follow-up calls after the executor returns `taskId: "task_123"`:
 { "action": "status", "taskId": "task_123" }
 { "action": "confirm", "taskId": "task_123", "allow": true }
 { "action": "cancel", "taskId": "task_123" }
+```
+
+Start the bundled reference executor:
+
+```bash
+$env:EXECUTOR_AUTH_TOKEN = "local-dev-token"
+pnpm executor
 ```
 
 Minimal executor stub shape:
@@ -144,6 +159,20 @@ for the proposed request and response shape.
 ```bash
 pnpm install
 pnpm test
+```
+
+Manual smoke test against the bundled reference executor:
+
+```bash
+$headers = @{
+  authorization = "Bearer local-dev-token"
+  "content-type" = "application/json"
+}
+$body = @{
+  task = "Open example.com"
+  requireConfirmation = $true
+} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8100/v1/tasks" -Headers $headers -Body $body
 ```
 
 ## Origin
