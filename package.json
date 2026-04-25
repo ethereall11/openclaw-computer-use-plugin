@@ -1,0 +1,50 @@
+{
+  "name": "@ethereall11/openclaw-computer-use",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Community OpenClaw plugin for GPT-5.4 computer-use orchestration through an external executor.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ethereall11/openclaw-computer-use-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ethereall11/openclaw-computer-use-plugin/issues"
+  },
+  "homepage": "https://github.com/ethereall11/openclaw-computer-use-plugin#readme",
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "computer-use",
+    "gpt-5.4"
+  ],
+  "main": "./index.ts",
+  "files": [
+    "index.ts",
+    "src/",
+    "docs/",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "pnpm test"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "0.34.48"
+  },
+  "devDependencies": {
+    "vitest": "^4.0.18"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.3.9"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
